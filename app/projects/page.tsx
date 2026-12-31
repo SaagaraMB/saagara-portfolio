@@ -5,6 +5,7 @@ export const metadata = { title: "Projects — Saagara M B" };
 
 export default function ProjectsPage() {
   const soProject = getEntry("projects", "pick-and-place-so-101");
+  const jepaProject = getEntry("projects", "ji-jepa");
   const craterProject = getEntry("projects", "lunar-crater-pipeline");
   const bokehPaper = getEntry("papers", "bokeh-eccv2020");
 
@@ -19,6 +20,16 @@ export default function ProjectsPage() {
         <h2 className="font-display text-xl text-ink mb-5">Physical AI</h2>
         <div className="space-y-5">
           <ProjectCard entry={soProject} />
+        </div>
+      </section>
+
+      {/* Self-supervised learning */}
+      <section className="mb-14">
+        <h2 className="font-display text-xl text-ink mb-5">
+          Representation Learning
+        </h2>
+        <div className="space-y-5">
+          <ProjectCard entry={jepaProject} />
         </div>
       </section>
 
