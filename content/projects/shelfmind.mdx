@@ -1,0 +1,38 @@
+---
+title: "ShelfMind"
+summary: "iOS digital library assistant with multi-modal scanning, Dewey Decimal organization, mood-based recommendations, and StoreKit auto-renewable subscriptions."
+status: "In review"
+date: "2026-12-30"
+order: 2
+tags: ["React Native", "Expo", "TypeScript", "Supabase", "RevenueCat", "iOS"]
+---
+
+## Goal
+
+Turn physical bookshelves into a searchable, smart personal library on
+iOS so readers can catalog shelves quickly, avoid duplicate purchases,
+and decide what to read next without losing cross-device sync or billing
+reliability.
+
+## Approach
+
+1. **Multi-modal cataloging** — support live camera shelf scanning,
+   shelf photo uploads, barcode scanning, and manual search to build a
+   digital twin of physical collections.
+2. **Organization & discovery** — structure libraries with Dewey Decimal
+   Classification (DDC), surface mood-based recommendations from owned
+   books, and track upcoming releases with a radar view.
+3. **Sync, controls & onboarding** — wire Supabase Auth and Postgres
+   for cross-device sync, include parental controls with a Safe Search /
+   18+ toggle, and ship a 4-step guided shelf-scan tour.
+4. **Monetization & App Store compliance** — integrate RevenueCat and
+   StoreKit for auto-renewable Monthly and Annual subscriptions (with
+   7-day free trials), host `/privacy` and `/terms` routes, and link the
+   standard Apple EULA in the App Store description.
+
+## Status
+
+Version 1.0.0 (Build 20) and the subscription group are submitted for
+App Store review after resolving the EULA metadata check. Once approved,
+this page will be updated with the live App Store link, release notes,
+and any post-launch screenshots.
