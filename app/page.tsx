@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getEntry } from "@/lib/content";
 
 export default function HomePage() {
+  const jepaProject = getEntry("projects", "ji-jepa");
   const pipelineProject = getEntry("projects", "lunar-crater-pipeline");
   const pipelinePaper = getEntry("papers", "lunar-craters");
   const bokehPaper = getEntry("papers", "bokeh-eccv2020");
@@ -79,6 +80,23 @@ export default function HomePage() {
           Featured research
         </h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="p-6 rounded-2xl border border-line bg-white/60">
+            <p className="font-mono text-[10px] tracking-wide uppercase text-accent mb-3">
+              Independent research · Pilot results
+            </p>
+            <h3 className="font-display text-lg text-ink mb-2">
+              {jepaProject.title}
+            </h3>
+            <p className="text-sm text-ink2 leading-relaxed mb-4">
+              {jepaProject.summary}
+            </p>
+            <Link
+              href={`/projects/${jepaProject.slug}`}
+              className="text-sm text-accent hover:underline"
+            >
+              Read Project
+            </Link>
+          </div>
           <div className="p-6 rounded-2xl border border-line bg-white/60">
             <h3 className="font-display text-lg text-ink mb-2">
               {pipelineProject.title}
