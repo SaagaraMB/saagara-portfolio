@@ -1,0 +1,70 @@
+---
+title: "JI-JEPA: Learning Spatial Representations through Patch Shuffling"
+summary: "A controlled JEPA shuffle-vs-mask pilot on CIFAR-100, with an auxiliary spatial-arrangement objective that improved frozen-feature accuracy."
+status: "Pilot study complete · Scale-up pending"
+date: "2026-09-18"
+order: 0
+tags: ["Self-Supervised Learning", "JEPA", "Spatial Reasoning", "Representation Learning"]
+---
+
+## Research question
+
+Can a model learn useful spatial representations by **rearranging visual information**, rather than inferring missing content? Masked-image prediction combines reasoning about what is missing with reasoning about where it belongs. This independent research project isolates the spatial part of that question by shuffling image patches instead of removing them, then comparing learned representations with a masking-based baseline.
+
+The work reported below is a **small-scale experimental pilot**, not a completed large-scale study or a published paper.
+
+## Approach
+
+The shuffle and mask conditions use a matched JEPA-style setup: an EMA-updated target encoder with stop-gradient, a context encoder, and a query-based predictor trained to predict target patch representations.
+
+In the shuffle condition:
+
+1. **Target branch:** the original, correctly ordered patches are encoded with positional information to produce target latents.
+2. **Context branch:** the same image patches are shuffled and encoded **without positional embeddings**, to limit straightforward positional shortcuts.
+3. **Prediction:** learned content representations are combined with positional queries to predict the target latents in their original order.
+4. **Training:** a latent-space L1 loss matches predicted and target representations. The target encoder is updated using an exponential moving average of the context encoder, rather than backpropagation.
+
+Both the masking and shuffling baselines were trained under matched architecture, optimizer, schedule, and compute settings. The comparison is intended to test the **pretraining corruption strategy**, rather than differences in network capacity or compute.
+
+## Extending the objective: spatial arrangement loss
+
+A matching-pair L1 distance can be small even when a predicted patch is assigned to the wrong position, especially if visually similar patches have nearby latent representations. I tested an auxiliary objective that explicitly distinguishes the correct patch position from alternatives.
+
+For each predicted patch representation, I computed its distances to **all** target patch representations. The negative distances are treated as logits for a cross-entropy classification objective over positions:
+
+`arrangement_loss = cross_entropy(-pairwise_L1_distances, correct_position)`
+
+The combined objective for the additional shuffle run was:
+
+`total_loss = latent_L1_loss + 0.5 * arrangement_loss`
+
+This adds a third experimental condition, **shuffle + arrangement loss**. The original mask and shuffle baselines remained unchanged. The arrangement loss is an experiment-specific addition, not a claim of established novelty against all related literature.
+
+## Experiments and results
+
+I ran a CIFAR-100 pilot with 32×32 inputs and small 4×4 patches, followed by a matched-compute comparison using **two random seeds per condition**. Performance was assessed on frozen visual representations using a linear probe; complementary checks used k-nearest-neighbor (k-NN) probing and position retrieval.
+
+| Pretraining condition | Linear probe top-1 accuracy |
+| --- | ---: |
+| Masking baseline | 22.60% ± 0.03% |
+| Shuffling | 22.07% ± 0.29% |
+| Shuffling + arrangement loss | **24.38% ± 0.14%** |
+
+The shuffle + arrangement condition improved the mean linear-probe accuracy by **1.78 percentage points over masking** and **2.31 percentage points over vanilla shuffling** in this pilot. The corresponding k-NN probe for shuffle + arrangement reached **24.34% ± 0.02%**.
+
+An earlier **single-seed, shuffle-only pilot** reached **78.4% position-retrieval accuracy**, compared with an approximately **1.6% random baseline** for that retrieval setup. This position-retrieval result is **not** directly comparable with the 100-way CIFAR-100 classification percentages above.
+
+These observations suggest that an explicit spatial-discrimination signal may help the representations on this task. They **do not** establish general superiority over masked pretraining; the study is too small and the seed count too limited for that conclusion.
+
+## What remains open
+
+- **Scale and generalization:** repeat the three-way comparison at higher image resolution, on a larger dataset, with more seeds and stronger statistical analysis.
+- **What the model learns:** test whether performance is driven by meaningful spatial relationships or by low-level color, texture, and patch-boundary cues.
+- **Architecture robustness:** examine alternate representation regularization or anti-collapse choices, including the proposed SIGReg comparison.
+- **Downstream embodiment:** eventually investigate whether learned position-retrieval representations can help an SO-101 arm place pieces in a simple physical jigsaw puzzle.
+
+The higher-resolution, ImageNet-100-scale comparisons and the robotic jigsaw application are **planned extensions, not completed results**.
+
+## Why this matters to me
+
+I'm interested in how predictive learning can acquire representations of the physical world's structure without requiring a label for every relation. This pilot is one step toward a broader question: **what kind of visual representations make spatial understanding and, ultimately, embodied action easier to learn?**
