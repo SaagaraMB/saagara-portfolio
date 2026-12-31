@@ -26,9 +26,9 @@ In the shuffle condition:
 
 Both the masking and shuffling baselines were trained under matched architecture, optimizer, schedule, and compute settings. The comparison is intended to test the **pretraining corruption strategy**, rather than differences in network capacity or compute.
 
-![JI-JEPA architecture with separate original-image target branch and shuffled-image prediction branch](/images/ji-jepa/architecture.svg)
+![JI-JEPA architecture with separate original-image target branch and shuffled-image prediction branch](/images/ji-jepa/jepa-diagram-2.png)
 
-*Figure 1. Target and context branches, EMA update, positional queries, and latent-space L1 prediction. Redrawn for the website from the architecture in my September 2026 technical report.*
+*Figure 1. Original JI-JEPA architecture diagram from my September 2026 technical report. The target and context paths use an EMA update, positional queries and latent-space L1 prediction.*
 
 ## Extending the objective: spatial arrangement loss
 
@@ -44,9 +44,9 @@ The combined objective for the additional shuffle run was:
 
 This adds a third experimental condition, **shuffle + arrangement loss**. The original mask and shuffle baselines remained unchanged. The arrangement loss is an experiment-specific addition, not a claim of established novelty against all related literature.
 
-![Diagram of the additional spatial arrangement loss applied alongside latent L1 prediction](/images/ji-jepa/arrangement-loss.svg)
+![Diagram of the additional spatial arrangement loss applied alongside latent L1 prediction](/images/ji-jepa/jepa-diagram-3.png)
 
-*Figure 2. The additional arrangement objective compares each predicted latent against candidate target positions. Redrawn from the loss extension described in my technical report.*
+*Figure 2. Original spatial arrangement loss diagram from my September 2026 technical report. The auxiliary objective compares each predicted latent with candidate target positions.*
 
 ## Experiments and results
 
